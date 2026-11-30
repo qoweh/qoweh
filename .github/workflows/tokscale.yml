@@ -1,7 +1,7 @@
 name: Update Tokscale card
 on:
   schedule:
-    - cron: "0 */6 * * *"   # 6시간마다
+    - cron: "15 */6 * * *"   # 6시간마다 (gitlyy 카드와 push 충돌 피하려고 15분 늦춤)
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,4 +31,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add tokscale.svg
           git diff --cached --quiet || git commit -m "chore: update tokscale card"
+          git pull --rebase
           git push
