@@ -1,7 +1,7 @@
 name: Update Tokscale card
 on:
   schedule:
-    - cron: "15 */6 * * *"   # 6시간마다 (gitlyy 카드와 push 충돌 피하려고 15분 늦춤)
+    - cron: "1 */6 * * *"   # 6시간마다 (gitlyy 카드와 시작 시각을 1분 엇갈림)
   workflow_dispatch:
 permissions:
   contents: write
